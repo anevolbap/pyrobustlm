@@ -302,10 +302,13 @@ def _lmrob_impl(
 
         _ec_workers = _resolve_nw(_eff_n_workers, control.nResample)
         if _ec_workers > 1:
-            _ec_caps = [
-                _make_gen(_s, kind=control.rng).bit_generator.capsule
+            # Keep the generators alive: a capsule does not own its
+            # BitGenerator, and the C kernel reads it after this point.
+            _ec_gens = [
+                _make_gen(_s, kind=control.rng)
                 for _s in _to_seed_sequence(s_seed).spawn(_ec_workers)
             ]
+            _ec_caps = [_g.bit_generator.capsule for _g in _ec_gens]
         else:
             _ec_caps = None
         scale_e, status_e, n_iter_s, _conv_s, n_iter_mm, conv_mm, _vcov_status = _CY_LMROB_FIT(

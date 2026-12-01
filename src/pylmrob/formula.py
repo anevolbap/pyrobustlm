@@ -117,7 +117,7 @@ def model_matrix(
     from formulaic import Formula
 
     # Formula.__new__ dispatches to a concrete subclass.
-    parsed = Formula(formula)  # ty: ignore[call-non-callable]
+    parsed = Formula(formula)  # ty: ignore[abstract-class-instantiation]
     mm = parsed.get_model_matrix(data)
     if not hasattr(mm, "lhs") or not hasattr(mm, "rhs"):
         raise ValueError(f"formula {formula!r} must be two-sided (have a y ~ ... LHS)")

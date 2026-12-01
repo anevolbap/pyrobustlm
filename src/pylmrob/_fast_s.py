@@ -26,7 +26,7 @@ from dataclasses import dataclass
 import numpy as np
 from numpy.random import SeedSequence
 from numpy.typing import NDArray
-from scipy.linalg.lapack import dgesdd as _dgesdd  # ty: ignore[unresolved-import]
+from scipy.linalg.lapack import dgesdd as _dgesdd  # ty: ignore[missing-module-member]
 
 from pylmrob import _psifuns as _pf
 from pylmrob.rng import RState, r_sample_noreplace, r_set_seed
@@ -995,7 +995,10 @@ def fast_s(
         if ec_workers > 1:
             seedseq = _to_seed_sequence(seed)
             child_seeds = seedseq.spawn(ec_workers)
-            capsules = [make_generator(s, kind=cfg.rng).bit_generator.capsule for s in child_seeds]
+            # Keep the generators alive: a capsule does not own its
+            # BitGenerator, and the C kernel reads it after this point.
+            gens = [make_generator(s, kind=cfg.rng) for s in child_seeds]
+            capsules = [g.bit_generator.capsule for g in gens]
         else:
             capsules = None
         scale, status, n_iter, converged = _CY_LMROB_FAST_S(
