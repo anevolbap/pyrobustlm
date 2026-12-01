@@ -125,3 +125,32 @@ def test_classical_dataset_parity(n_workers: int) -> None:
     assert fit.converged_
     # And land near R's reference scale (rtol=1e-2 to absorb basin drift).
     np.testing.assert_allclose(fit.scale_, 1.91234, rtol=1e-2)
+
+
+def test_parallel_bitgens_outlive_the_kernel() -> None:
+    """The per-thread bit generators must stay alive while the OpenMP
+    kernel uses their capsules. A capsule does not hold a reference to its
+    BitGenerator, so a freed generator leaves the threads with a dangling
+    pointer. PYTHONMALLOC=debug overwrites freed memory, which turns that
+    use-after-free into a reliable segfault in the child process."""
+    import os
+    import subprocess
+    import sys
+
+    code = (
+        "import numpy as np, pandas as pd\n"
+        "from pylmrob import Control, lmrob\n"
+        "from pylmrob._fast_s import FastSConfig, fast_s\n"
+        "rng = np.random.default_rng(0)\n"
+        "X = np.column_stack([np.ones(200), rng.standard_normal((200, 3))])\n"
+        "y = X @ np.ones(4) + rng.standard_normal(200)\n"
+        "df = pd.DataFrame({'y': y, 'a': X[:, 1], 'b': X[:, 2], 'c': X[:, 3]})\n"
+        "for _ in range(3):\n"
+        "    fast_s(X, y, cfg=FastSConfig(nResample=200, n_workers=4), seed=1)\n"
+        "    lmrob('y ~ a + b + c', df, control=Control(nResample=200, n_workers=4), seed=1)\n"
+    )
+    env = {**os.environ, "PYTHONMALLOC": "debug"}
+    proc = subprocess.run(
+        [sys.executable, "-c", code], env=env, capture_output=True, text=True, timeout=300
+    )
+    assert proc.returncode == 0, proc.stderr[-2000:]
