@@ -5,6 +5,13 @@ All notable changes to `pylmrob` will be documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.5.34](https://github.com/anevolbap/pyrobustlm/compare/v0.5.33...v0.5.34) (2026-12-01)
+
+
+### Bug Fixes
+
+* Parallel fast-S segfault and ty lint drift ([#199](https://github.com/anevolbap/pyrobustlm/issues/199)) ([56af7bb](https://github.com/anevolbap/pyrobustlm/commit/56af7bbebd8d5acecfb6eb4ea4a593d49d461a25))
+
 ## [0.5.33](https://github.com/anevolbap/pyrobustlm/compare/v0.5.32...v0.5.33) (2026-10-05)
 
 
