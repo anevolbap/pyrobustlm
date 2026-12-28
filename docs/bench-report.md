@@ -11,14 +11,14 @@ Element-wise comparison between `pylmrob` and `robustbase::lmrob` on a fixed cor
 - Coefficient max-relative-error: median 3.07e-11, max 1.98e-03
 - Scale relative error: median 4.16e-09, max 3.45e-03
 - Cov diagonal max-rerr: median 2.02e-07, max 5.20e-01
-- Runtime ratio (py/R): median 3.89x, min 1.57x, max 6.70x
-- Runtime ratio (py engine_c/R): median 1.50x, min 0.79x, max 4.91x
+- Runtime ratio (py/R): median 3.54x, min 1.64x, max 5.81x
+- Runtime ratio (py engine_c/R): median 1.62x, min 0.85x, max 4.99x
 
 ## Environment
 
 - pylmrob: 0.5.33
 - Python: 3.12.16
-- Platform: Linux-7.0.0-1020-azure-x86_64-with-glibc2.43
+- Platform: Linux-7.0.0-1024-azure-x86_64-with-glibc2.43
 - robustbase: 0.99.7
 - R: R version 4.6.2 (2026-10-29)
 
@@ -65,40 +65,40 @@ Element-wise comparison between `pylmrob` and `robustbase::lmrob` on a fixed cor
 
 | case | psi | n_x_p | R (ms) | py (ms) | py/R | py engine_c (ms) | py engine_c/R |
 |---|---|---|---|---|---|---|---|
-| classical_aircraft | bisquare | 23x5 | 3.0 | 14.2 | 4.72x | 3.9 | 1.29x |
-| classical_coleman | bisquare | 20x6 | 3.2 | 14.3 | 4.39x | 3.8 | 1.16x |
-| classical_delivery | bisquare | 25x3 | 2.4 | 13.4 | 5.54x | 3.8 | 1.58x |
-| classical_hbk | bisquare | 75x4 | 4.3 | 17.1 | 3.98x | 7.2 | 1.67x |
-| classical_pension | bisquare | 18x2 | 1.8 | 11.9 | 6.70x | 3.1 | 1.77x |
-| classical_phosphor | bisquare | 18x3 | 2.2 | 12.5 | 5.71x | 3.1 | 1.41x |
-| classical_salinity | bisquare | 28x4 | 2.9 | 14.0 | 4.91x | 4.2 | 1.45x |
-| classical_stackloss | bisquare | 21x4 | 2.6 | 13.6 | 5.24x | 3.3 | 1.27x |
-| classical_starsCYG | bisquare | 47x2 | 2.7 | 13.4 | 5.01x | 4.3 | 1.59x |
-| classical_wood | bisquare | 20x6 | 3.3 | 14.2 | 4.29x | 3.7 | 1.12x |
-| psi_bisquare | bisquare | 21x4 | 2.6 | 13.7 | 5.31x | 3.3 | 1.26x |
-| psi_ggw | ggw | 21x4 | 4.3 | 16.4 | 3.85x | 5.4 | 1.27x |
-| psi_hampel | hampel | 21x4 | 2.7 | 14.9 | 5.43x | 4.1 | 1.49x |
-| psi_lqq | lqq | 21x4 | 3.1 | 15.2 | 4.89x | 4.6 | 1.46x |
-| psi_optimal | optimal | 21x4 | 2.7 | 13.4 | 4.94x | 3.3 | 1.23x |
-| setting_KS2011_stackloss | lqq | 21x4 | 3.9 | 16.0 | 4.08x | 5.3 | 1.36x |
-| setting_KS2014_stackloss | lqq | 21x4 | 6.8 | 16.1 | 2.37x | 5.3 | 0.79x |
-| synth_bisquare_n2000_p20 | bisquare | 2000x21 | 330.1 | 545.7 | 1.65x | 445.1 | 1.35x |
-| synth_bisquare_n500_p10 | bisquare | 500x11 | 35.0 | 71.5 | 2.04x | 56.6 | 1.62x |
-| synth_ggw_n2000_p20 | ggw | 2000x21 | 472.5 | 846.0 | 1.79x | 672.9 | 1.42x |
-| synth_ggw_n500_p10 | ggw | 500x11 | 58.6 | 130.5 | 2.23x | 113.2 | 1.93x |
-| synth_hampel_n2000_p20 | hampel | 2000x21 | 365.3 | 678.0 | 1.86x | 597.9 | 1.64x |
-| synth_hampel_n500_p10 | hampel | 500x11 | 42.1 | 106.3 | 2.53x | 90.1 | 2.14x |
-| synth_lqq_n2000_p20 | lqq | 2000x21 | 392.9 | 717.6 | 1.83x | 594.7 | 1.51x |
-| synth_lqq_n500_p10 | lqq | 500x11 | 45.9 | 109.3 | 2.38x | 93.1 | 2.03x |
-| synth_n10000_p20 | bisquare | 10000x21 | 445.4 | 2409.0 | 5.41x | 2188.3 | 4.91x |
-| synth_n10000_p50 | bisquare | 10000x51 | 1909.0 | 5539.2 | 2.90x | 5454.9 | 2.86x |
-| synth_n1000_p10 | bisquare | 1000x11 | 88.3 | 237.2 | 2.69x | 143.3 | 1.62x |
-| synth_n100_p5 | bisquare | 100x6 | 6.9 | 21.4 | 3.12x | 10.6 | 1.55x |
-| synth_n2000_p20 | bisquare | 2000x21 | 345.7 | 544.0 | 1.57x | 459.9 | 1.33x |
-| synth_n5000_p20 | bisquare | 5000x21 | 351.5 | 1383.5 | 3.94x | 1132.9 | 3.22x |
-| synth_n500_p10 | bisquare | 500x11 | 35.4 | 71.4 | 2.01x | 56.4 | 1.59x |
-| synth_optimal_n2000_p20 | optimal | 2000x21 | 367.2 | 639.0 | 1.74x | 478.4 | 1.30x |
-| synth_optimal_n500_p10 | optimal | 500x11 | 40.3 | 79.7 | 1.97x | 63.8 | 1.58x |
+| classical_aircraft | bisquare | 23x5 | 2.4 | 9.7 | 4.09x | 3.2 | 1.37x |
+| classical_coleman | bisquare | 20x6 | 2.5 | 9.8 | 3.95x | 3.3 | 1.32x |
+| classical_delivery | bisquare | 25x3 | 1.9 | 9.3 | 4.94x | 3.3 | 1.74x |
+| classical_hbk | bisquare | 75x4 | 3.4 | 12.2 | 3.58x | 6.2 | 1.82x |
+| classical_pension | bisquare | 18x2 | 1.4 | 8.1 | 5.81x | 2.7 | 1.92x |
+| classical_phosphor | bisquare | 18x3 | 1.6 | 8.5 | 5.21x | 2.6 | 1.60x |
+| classical_salinity | bisquare | 28x4 | 2.8 | 9.7 | 3.50x | 3.6 | 1.31x |
+| classical_stackloss | bisquare | 21x4 | 2.0 | 9.4 | 4.65x | 2.9 | 1.43x |
+| classical_starsCYG | bisquare | 47x2 | 2.1 | 9.4 | 4.43x | 3.7 | 1.73x |
+| classical_wood | bisquare | 20x6 | 2.6 | 9.9 | 3.75x | 3.1 | 1.18x |
+| psi_bisquare | bisquare | 21x4 | 2.0 | 9.4 | 4.71x | 2.8 | 1.40x |
+| psi_ggw | ggw | 21x4 | 3.5 | 11.5 | 3.24x | 4.8 | 1.34x |
+| psi_hampel | hampel | 21x4 | 2.2 | 10.3 | 4.67x | 3.6 | 1.63x |
+| psi_lqq | lqq | 21x4 | 2.4 | 10.7 | 4.39x | 4.1 | 1.66x |
+| psi_optimal | optimal | 21x4 | 2.2 | 9.1 | 4.18x | 3.0 | 1.36x |
+| setting_KS2011_stackloss | lqq | 21x4 | 3.2 | 11.3 | 3.59x | 4.7 | 1.49x |
+| setting_KS2014_stackloss | lqq | 21x4 | 5.6 | 11.0 | 1.96x | 4.8 | 0.85x |
+| synth_bisquare_n2000_p20 | bisquare | 2000x21 | 234.3 | 460.9 | 1.97x | 314.5 | 1.34x |
+| synth_bisquare_n500_p10 | bisquare | 500x11 | 27.2 | 53.6 | 1.97x | 44.5 | 1.63x |
+| synth_ggw_n2000_p20 | ggw | 2000x21 | 346.2 | 566.9 | 1.64x | 535.0 | 1.55x |
+| synth_ggw_n500_p10 | ggw | 500x11 | 48.7 | 102.0 | 2.09x | 92.7 | 1.90x |
+| synth_hampel_n2000_p20 | hampel | 2000x21 | 257.8 | 487.0 | 1.89x | 483.1 | 1.87x |
+| synth_hampel_n500_p10 | hampel | 500x11 | 32.6 | 80.4 | 2.46x | 73.7 | 2.26x |
+| synth_lqq_n2000_p20 | lqq | 2000x21 | 277.6 | 486.0 | 1.75x | 491.0 | 1.77x |
+| synth_lqq_n500_p10 | lqq | 500x11 | 35.7 | 83.8 | 2.35x | 75.3 | 2.11x |
+| synth_n10000_p20 | bisquare | 10000x21 | 331.5 | 1753.4 | 5.29x | 1654.3 | 4.99x |
+| synth_n10000_p50 | bisquare | 10000x51 | 1156.5 | 4402.0 | 3.81x | 4233.6 | 3.66x |
+| synth_n1000_p10 | bisquare | 1000x11 | 69.7 | 203.5 | 2.92x | 105.8 | 1.52x |
+| synth_n100_p5 | bisquare | 100x6 | 5.9 | 15.6 | 2.63x | 9.0 | 1.52x |
+| synth_n2000_p20 | bisquare | 2000x21 | 237.1 | 465.1 | 1.96x | 320.0 | 1.35x |
+| synth_n5000_p20 | bisquare | 5000x21 | 261.4 | 999.2 | 3.82x | 788.9 | 3.02x |
+| synth_n500_p10 | bisquare | 500x11 | 27.7 | 52.9 | 1.91x | 44.7 | 1.61x |
+| synth_optimal_n2000_p20 | optimal | 2000x21 | 259.5 | 498.3 | 1.92x | 510.3 | 1.97x |
+| synth_optimal_n500_p10 | optimal | 500x11 | 30.4 | 61.4 | 2.02x | 52.5 | 1.73x |
 
 ## Coverage
 
